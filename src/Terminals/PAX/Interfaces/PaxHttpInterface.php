@@ -100,7 +100,10 @@ class PaxHttpInterface implements IDeviceCommInterface
             $config[CURLOPT_PROTOCOLS] = CURLPROTO_HTTPS;
 
             // TLS 1.2 floor; the highest version libcurl supports (TLS 1.3) is negotiated when available.
-            $config[CURLOPT_SSLVERSION] = CURL_SSLVERSION_TLSv1_2 | CURL_SSLVERSION_MAX_DEFAULT;
+            // CURL_SSLVERSION_MAX_DEFAULT only exists when PHP is built against libcurl >= 7.54.
+            $config[CURLOPT_SSLVERSION] = defined('CURL_SSLVERSION_MAX_DEFAULT')
+                ? CURL_SSLVERSION_TLSv1_2 | CURL_SSLVERSION_MAX_DEFAULT
+                : CURL_SSLVERSION_TLSv1_2;
         }
         
         return $config;
