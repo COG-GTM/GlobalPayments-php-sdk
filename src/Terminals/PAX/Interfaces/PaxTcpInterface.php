@@ -85,6 +85,9 @@ class PaxTcpInterface implements IDeviceCommInterface
                     $errstr
                 );
             }
+            if ($this->tcpConnection === false) {
+                throw new \Exception($errstr);
+            }
         } catch (\Exception $e) {
             TerminalUtils::manageLog($this->deviceDetails->logManagementProvider, $errstr, true);
             throw new GatewayException(
