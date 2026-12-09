@@ -3,6 +3,7 @@
 namespace GlobalPayments\Api\Tests\Unit\Gateways\Tls;
 
 use GlobalPayments\Api\Entities\Enums\Environment;
+use GlobalPayments\Api\Entities\Exceptions\GatewayException;
 use GlobalPayments\Api\Gateways\Gateway;
 use GlobalPayments\Api\Terminals\ConnectionConfig;
 use GlobalPayments\Api\Terminals\Enums\ConnectionModes;
@@ -25,8 +26,10 @@ class TlsVersionTest extends TestCase
         if (trim((string) shell_exec('command -v openssl')) === '') {
             self::markTestSkipped('openssl CLI is required');
         }
-        self::$workDir = sys_get_temp_dir() . '/gp-tls-test-' . getmypid();
-        @mkdir(self::$workDir);
+        self::$workDir = sys_get_temp_dir() . '/gp-tls-test-' . bin2hex(random_bytes(8));
+        if (!mkdir(self::$workDir, 0700)) {
+            self::markTestSkipped('Could not create a private temp directory');
+        }
         self::$certFile = self::$workDir . '/cert.pem';
         exec(sprintf(
             'openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -nodes -days 1 -subj /CN=localhost '
@@ -55,6 +58,9 @@ class TlsVersionTest extends TestCase
 
     public function testGatewayNegotiatesTls13()
     {
+        if (OPENSSL_VERSION_NUMBER < 0x10101000) {
+            $this->markTestSkipped('PHP is linked against an OpenSSL without TLS 1.3');
+        }
         $this->startServer('-tls1_3');
         $this->assertStringContainsString('Protocol  : TLSv1.3', $this->gatewayRequest());
     }
@@ -67,6 +73,9 @@ class TlsVersionTest extends TestCase
 
     public function testPaxSslTcpNegotiatesTls13()
     {
+        if (OPENSSL_VERSION_NUMBER < 0x10101000) {
+            $this->markTestSkipped('PHP is linked against an OpenSSL without TLS 1.3');
+        }
         $this->startServer('-tls1_3');
         $this->assertEquals('TLSv1.3', $this->paxTcpProtocol());
     }
@@ -75,6 +84,19 @@ class TlsVersionTest extends TestCase
     {
         $this->startServer('-tls1_2');
         $this->assertEquals('TLSv1.2', $this->paxTcpProtocol());
+    }
+
+    public function testPaxSslTcpTlsFailureThrowsGatewayException()
+    {
+        $this->startServer('-tls1_1 -cipher DEFAULT@SECLEVEL=0');
+        $this->expectException(GatewayException::class);
+        // Production code does not turn the handshake warning into an exception, so neither does this test.
+        set_error_handler(fn() => true, E_WARNING);
+        try {
+            $this->paxTcpProtocol();
+        } finally {
+            restore_error_handler();
+        }
     }
 
     private function startServer(string $versionFlag): void
