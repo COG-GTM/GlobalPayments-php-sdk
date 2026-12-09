@@ -70,7 +70,8 @@ class PaxTcpInterface implements IDeviceCommInterface
                 stream_context_set_option($context, 'ssl', 'verify_peer_name', false); //true
                 
                 $this->tcpConnection = stream_socket_client(
-                    'tls://' . $this->deviceDetails->ipAddress . ':' . $this->deviceDetails->port,
+                    (strpos($this->deviceDetails->ipAddress, '://') === false ? 'tls://' : '')
+                        . $this->deviceDetails->ipAddress . ':' . $this->deviceDetails->port,
                     $errno,
                     $errstr,
                     $this->deviceDetails->timeout,
