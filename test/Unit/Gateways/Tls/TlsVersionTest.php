@@ -106,7 +106,7 @@ class TlsVersionTest extends TestCase
         fclose($socket);
 
         $command = sprintf(
-            'exec openssl s_server -quiet -www -accept %d -cert %s -key %s %s',
+            'exec openssl s_server -quiet -www -accept 127.0.0.1:%d -cert %s -key %s %s',
             $this->port,
             escapeshellarg(self::$certFile),
             escapeshellarg(self::$workDir . '/key.pem'),
