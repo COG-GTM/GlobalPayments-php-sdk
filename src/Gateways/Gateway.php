@@ -123,14 +123,8 @@ abstract class Gateway
                 }
             }
 
-            // Define the constant manually for earlier versions of PHP.
-            // Disable phpcs here since this constant does not exist until PHP 5.5.19.
-            // phpcs:disable
-            if (!defined('CURL_SSLVERSION_TLSv1_2')) {
-                define('CURL_SSLVERSION_TLSv1_2', 6);
-            }
-            curl_setopt($request, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
-            // phpcs:enable
+            // TLS 1.2 floor; the highest version libcurl supports (TLS 1.3) is negotiated when available.
+            curl_setopt($request, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2 | CURL_SSLVERSION_MAX_DEFAULT);
 
             if ($this->curlOptions != null && !empty($this->curlOptions)) {
                 curl_setopt_array($request, $this->curlOptions);
