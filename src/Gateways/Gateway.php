@@ -125,6 +125,9 @@ abstract class Gateway
 
             // TLS 1.2 floor; the highest version libcurl supports (TLS 1.3) is negotiated when available.
             // CURL_SSLVERSION_MAX_DEFAULT only exists when PHP is built against libcurl >= 7.54.
+            if (!defined('CURL_SSLVERSION_TLSv1_2')) {
+                define('CURL_SSLVERSION_TLSv1_2', 6);
+            }
             curl_setopt($request, CURLOPT_SSLVERSION, defined('CURL_SSLVERSION_MAX_DEFAULT')
                 ? CURL_SSLVERSION_TLSv1_2 | CURL_SSLVERSION_MAX_DEFAULT
                 : CURL_SSLVERSION_TLSv1_2);

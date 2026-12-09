@@ -65,6 +65,9 @@ class DiamondHttpInterface implements IDeviceCommInterface
             curl_setopt($request, CURLOPT_CUSTOMREQUEST, strtoupper($verb));
             curl_setopt($request, CURLOPT_POSTFIELDS, $data);
             curl_setopt($request, CURLOPT_HTTPHEADER, $headers);
+            if (!defined('CURL_SSLVERSION_TLSv1_2')) {
+                define('CURL_SSLVERSION_TLSv1_2', 6);
+            }
             curl_setopt($request, CURLOPT_SSLVERSION, defined('CURL_SSLVERSION_MAX_DEFAULT')
                 ? CURL_SSLVERSION_TLSv1_2 | CURL_SSLVERSION_MAX_DEFAULT
                 : CURL_SSLVERSION_TLSv1_2);
