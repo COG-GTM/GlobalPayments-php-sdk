@@ -58,8 +58,8 @@ class TlsVersionTest extends TestCase
 
     public function testGatewayNegotiatesTls13()
     {
-        if (OPENSSL_VERSION_NUMBER < 0x10101000) {
-            $this->markTestSkipped('PHP is linked against an OpenSSL without TLS 1.3');
+        if (curl_version()['version_number'] < 0x073400) {
+            $this->markTestSkipped('libcurl older than 7.52 has no TLS 1.3');
         }
         $this->startServer('-tls1_3');
         $this->assertStringContainsString('Protocol  : TLSv1.3', $this->gatewayRequest());
