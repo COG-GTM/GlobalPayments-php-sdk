@@ -136,7 +136,7 @@ class TlsVersionTest extends TestCase
         $gateway->serviceUrl = "https://localhost:{$this->port}";
         $gateway->timeout = 5;
         $gateway->environment = Environment::TEST;
-        $gateway->curlOptions = [CURLOPT_CAINFO => self::$certFile];
+        $gateway->curlOptions = [CURLOPT_CAINFO => self::$certFile, CURLOPT_NOPROXY => '*'];
 
         return $gateway->get();
     }
