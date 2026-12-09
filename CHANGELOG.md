@@ -3,6 +3,11 @@
 </a>
 
 # Changelog
+## Unreleased
+### Enhancements:
+- Allow TLS 1.3 (TLS 1.2 minimum) for gateway and terminal HTTPS connections.
+- [PAX] `SSL_TCP` connections now negotiate TLS 1.2/1.3. Before, they connected in plaintext, so the terminal port must have TLS enabled. Connection failures now throw `GatewayException`.
+
 ## Latest Version v14.0.1 (11/13/25)
 ### Enhancements:
 - [GPAPI] Added ContractReference field in Stored Credential
