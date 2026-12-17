@@ -12,7 +12,7 @@ use GlobalPayments\Api\Services\Secure3dService;
 use GlobalPayments\Api\ServicesContainer;
 use \GlobalPayments\Api\Entities\Enums\Secure3dVersion;
 
-// TODO: consume card data sent from the JS Library ($requestData)
+// Consume the card data sent from the JS Library ($requestData) here
 
 $decodedData = json_decode(file_get_contents('php://input'));
 $paymenttoken = $decodedData->tokenResponse;
@@ -39,7 +39,7 @@ try {
       ->withAmount(100)
       ->execute();
 } catch (ApiException $e) {
-   // TODO: add your error handling here
+   // Add your error handling here
    print_r($e);
 }
 

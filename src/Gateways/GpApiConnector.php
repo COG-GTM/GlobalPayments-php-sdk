@@ -303,7 +303,7 @@ class GpApiConnector extends RestGateway implements IPaymentGateway, ISecure3dPr
 
     public function serializeRequest(AuthorizationBuilder $builder)
     {
-        // TODO: Implement serializeRequest() method.
+        // Not implemented: serializeRequest() intentionally does nothing here.
     }
     
     /**

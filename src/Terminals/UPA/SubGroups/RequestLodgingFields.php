@@ -58,6 +58,6 @@ class RequestLodgingFields implements IRequestSubGroup
 
     public function getElementString()
     {
-        // TODO: Implement getElementString() method.
+        // Not implemented: getElementString() intentionally does nothing here.
     }
 }

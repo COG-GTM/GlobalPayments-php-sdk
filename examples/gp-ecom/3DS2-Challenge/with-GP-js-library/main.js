@@ -23,7 +23,7 @@
               timeout: 50*1000
             });
             if (versionCheckData.error) {
-            // TODO: handle the scenario where the card is not enrolled for 3D Secure 2
+            // Handle the scenario where the card is not enrolled for 3D Secure 2
                 return;
             }
             console.log(versionCheckData.serverTransactionId);

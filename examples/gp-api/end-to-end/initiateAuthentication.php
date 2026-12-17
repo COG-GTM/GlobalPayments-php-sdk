@@ -57,7 +57,7 @@ $shippingAddress->city = "Halifax";
 $shippingAddress->postalCode = "W5 9HR";
 $shippingAddress->countryCode = "826";
 
-// TODO: Add captured browser data from the client-side and server-side
+// Add captured browser data from the client-side and server-side
 $browserData = new BrowserData();
 $browserData->acceptHeader = isset($_SERVER['HTTP_ACCEPT']) ? $_SERVER['HTTP_ACCEPT']  : '';
 $browserData->colorDepth = $requestData->browserData->colorDepth;
@@ -91,7 +91,7 @@ try {
         ->withMethodUrlCompletion($methodUrlCompletion)
         ->execute();
 } catch (ApiException $e) {
-    // TODO: add your error handling here
+    // Add your error handling here
     print_r($e);
 }
 

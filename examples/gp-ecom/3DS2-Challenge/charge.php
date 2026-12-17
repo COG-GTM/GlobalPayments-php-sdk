@@ -121,6 +121,6 @@ if (!isset($_POST['ThreeDSData'])) {
 
     } catch (Exception $exce) {
         echo 'Fail:' . $exce->getMessage();
-        // TODO: Add your exception handling here
+        // Add your exception handling here
     }
 }
