@@ -58,5 +58,5 @@ try {
 } catch (ApiException $e) {
     print_r($e);
     // For example if the SHA1HASH doesn't match what is expected
-    // TODO: add your error handling here
+    // Add your error handling here
 }

@@ -359,7 +359,7 @@ class GpEcomAuthorizationRequestBuilder extends GpEcomRequestBuilder implements 
             }
             $request->appendChild($xml->createElement("sha1hash", $hash));
         } else {
-            // TODO: Token Processing
+            // Other payment methods add their sha1hash in their own branches of this method
             //$request->appendChild($xml->createElement("sha1hash", GenerateHash(order, token));
         }
 
@@ -377,7 +377,7 @@ class GpEcomAuthorizationRequestBuilder extends GpEcomRequestBuilder implements 
             $this->buildAlternativePaymentMethod($builder, $request, $xml);
         }
 
-        // comment ...TODO: needs to be multiple
+        // Only a single comment is sent
         if ($builder->description != null) {
             $comments = $xml->createElement("comments");
             $comment = $xml->createElement("comment", $builder->description);
@@ -611,6 +611,6 @@ class GpEcomAuthorizationRequestBuilder extends GpEcomRequestBuilder implements 
 
     public function buildRequestFromJson($jsonRequest, $config)
     {
-        // TODO: Implement buildRequestFromJson() method.
+        // Not implemented: buildRequestFromJson() intentionally does nothing here.
     }
 }

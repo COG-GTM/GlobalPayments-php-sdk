@@ -89,7 +89,7 @@ class ValidationClause
         };
         $this->message = !empty($message)
             ? $message
-            // TODO: implement a way to expose property name
+            // Fallback message built from the target property name
             : sprintf(
                 '%s cannot be null for this transaction type.',
                 $this->target->property
@@ -132,7 +132,7 @@ class ValidationClause
         };
         $this->message = !empty($message)
             ? $message
-            // TODO: implement a way to expose property name
+            // Fallback message built from the target property name
             : sprintf(
                 '%s cannot be set for this transaction type.',
                 $this->target->property
@@ -170,7 +170,7 @@ class ValidationClause
 
         $this->message = !empty($message)
             ? $message
-            // TODO: implement a way to expose property name
+            // Fallback message built from the target property name
             : sprintf(
                 '%s must be an instance of the %s class.',
                 $this->target->property,
@@ -209,7 +209,7 @@ class ValidationClause
         };
         $this->message = !empty($message)
             ? $message
-            // TODO: implement a way to expose property name
+            // Fallback message built from the target property name
             : sprintf(
                 'Property `%s` does not equal the expected value `%s`',
                 $this->target->property,
@@ -248,7 +248,7 @@ class ValidationClause
         };
         $this->message = !empty($message)
             ? $message
-            // TODO: implement a way to expose property name
+            // Fallback message built from the target property name
             : sprintf(
                 'Property `%s` is equal to the expected value `%s`',
                 $this->target->property,

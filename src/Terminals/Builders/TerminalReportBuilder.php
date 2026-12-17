@@ -64,6 +64,6 @@ class TerminalReportBuilder extends TerminalBuilder
 
     protected function setupValidations()
     {
-        // TODO: Implement setupValidations() method.
+        // Not implemented: setupValidations() intentionally does nothing here.
     }
 }

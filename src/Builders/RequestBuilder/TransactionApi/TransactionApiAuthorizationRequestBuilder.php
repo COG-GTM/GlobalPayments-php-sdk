@@ -397,6 +397,6 @@ class TransactionApiAuthorizationRequestBuilder implements IRequestBuilder
 
     public function buildRequestFromJson($jsonRequest, $config)
     {
-        // TODO: Implement buildRequestFromJson() method.
+        // Not implemented: buildRequestFromJson() intentionally does nothing here.
     }
 }

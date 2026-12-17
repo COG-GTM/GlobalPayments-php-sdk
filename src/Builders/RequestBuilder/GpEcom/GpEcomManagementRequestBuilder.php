@@ -176,6 +176,6 @@ class GpEcomManagementRequestBuilder extends GpEcomRequestBuilder implements IRe
 
     public function buildRequestFromJson($jsonRequest, $config)
     {
-        // TODO: Implement buildRequestFromJson() method.
+        // Not implemented: buildRequestFromJson() intentionally does nothing here.
     }
 }

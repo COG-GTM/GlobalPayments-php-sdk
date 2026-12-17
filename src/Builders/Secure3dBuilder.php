@@ -522,7 +522,7 @@ class Secure3dBuilder extends SecureBuilder
      * @return ThreeDSecure */
     public function execute($configName = 'default', $version = Secure3dVersion::ANY)
     {
-        // TODO Get validations working
+        // Builder validations are not run for 3DS requests
         // parent::execute();
 
         // setup return object

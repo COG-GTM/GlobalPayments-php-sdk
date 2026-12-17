@@ -1184,7 +1184,7 @@ class MotoTest extends TestCase
     /// ADVANCED FRAUD SCREENING
 
     /**
-     * TODO: Change code assertions when AFS is enabled on account
+     * Code assertions assume AFS is not enabled on the account
      */
     public function test037FraudPreventionSale()
     {
@@ -1199,7 +1199,7 @@ class MotoTest extends TestCase
     }
 
     /**
-     * TODO: Change code assertions when AFS is enabled on account
+     * Code assertions assume AFS is not enabled on the account
      */
     public function test038FraudPreventionReturn()
     {

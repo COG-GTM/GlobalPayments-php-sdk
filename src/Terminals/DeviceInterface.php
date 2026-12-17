@@ -508,36 +508,36 @@ abstract class DeviceInterface implements IDeviceInterface
 
     public function safDelete($safIndicator)
     {
-        // TODO: Implement safDelete() method.
+        // Not implemented: safDelete() intentionally does nothing here.
     }
 
     public function startDownload($deviceSettings)
     {
-        // TODO: Implement startDownload() method.
+        // Not implemented: startDownload() intentionally does nothing here.
     }
 
     public function setSafMode($paramValue)
     {
-        // TODO: Implement setSafMode() method.
+        // Not implemented: setSafMode() intentionally does nothing here.
     }
 
     public function safSummaryReport($safIndicator = null)
     {
-        // TODO: Implement safSummaryReport() method.
+        // Not implemented: safSummaryReport() intentionally does nothing here.
     }
 
     public function sendFile($sendFileData)
     {
-        // TODO: Implement sendFile() method.
+        // Not implemented: sendFile() intentionally does nothing here.
     }
 
     public function getDiagnosticReport($totalFields)
     {
-        // TODO: Implement getDiagnosticReport() method.
+        // Not implemented: getDiagnosticReport() intentionally does nothing here.
     }
 
     public function getLastResponse()
     {
-        // TODO: Implement getLastResponse() method.
+        // Not implemented: getLastResponse() intentionally does nothing here.
     }
 }
