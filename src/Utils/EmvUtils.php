@@ -239,7 +239,9 @@ class EmvUtils
                 } else {
                     $rvalue->addRemovedTag($tagName, $lengthStr, $value, self::$blackList[$tagName]);
                 }
-            } catch (\Exception $exc) {}
+            } catch (\Exception $exc) {
+                // A malformed tag is skipped so the remaining tag data can still be parsed.
+            }
         }
 
         if ($verbose) {
