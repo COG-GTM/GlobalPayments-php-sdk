@@ -185,13 +185,13 @@ async function start3DS(token){
             console.log('Authentication Data:', authenticateData);
             // frictionless authentication success and authorization success
             if (authenticateData.result == "SUCCESS_AUTHENTICATED" && authenticateData.liabilityShift == 'YES') {
-                var form = document.getElementById("payment-form");
+                const form = document.getElementById("payment-form");
                 form.setAttribute("action", "authorization.php");
-                var formServerTransId = document.createElement("input");
+                const formServerTransId = document.createElement("input");
                 formServerTransId.setAttribute("type", "hidden");
                 formServerTransId.setAttribute("name", "serverTransactionId");
                 formServerTransId.setAttribute("value", authenticateData.serverTransactionId);
-                var paymentToken = document.createElement("input");
+                const paymentToken = document.createElement("input");
                 paymentToken.setAttribute("type", "hidden");
                 paymentToken.setAttribute("name", "tokenResponse");
                 paymentToken.setAttribute("value", token);
@@ -233,16 +233,16 @@ async function start3DS(token){
             }
                 // challenge success
             else if (authenticateData.challenge.response.data.transStatus == "Y") {
-                var serverTransactionId = authenticateData.challenge.response.data.threeDSServerTransID;
+                const serverTransactionId = authenticateData.challenge.response.data.threeDSServerTransID;
                 console.log('Challenge:', serverTransactionId);
-                var form = document.getElementById("payment-form");
+                const form = document.getElementById("payment-form");
                 form.setAttribute("action", "authorization.php");
 
-                var formServerTransId = document.createElement("input");
+                const formServerTransId = document.createElement("input");
                 formServerTransId.setAttribute("type", "hidden");
                 formServerTransId.setAttribute("name", "serverTransactionId");
                 formServerTransId.setAttribute("value", serverTransactionId);
-                var paymentToken = document.createElement("input");
+                const paymentToken = document.createElement("input");
                 paymentToken.setAttribute("type", "hidden");
                 paymentToken.setAttribute("name", "tokenResponse");
                 paymentToken.setAttribute("value", token);

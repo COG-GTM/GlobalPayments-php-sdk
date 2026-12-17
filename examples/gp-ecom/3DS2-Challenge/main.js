@@ -1,6 +1,6 @@
 $(document).ready(function () {
     $("form").submit(function (event) {
-        var formData = {
+        const formData = {
             cardCvv: $("#cardCvv").val(),
             cardExpiration: $("#cardExpiration").val(),
             cardNumber: $("#cardNumber").val(),
