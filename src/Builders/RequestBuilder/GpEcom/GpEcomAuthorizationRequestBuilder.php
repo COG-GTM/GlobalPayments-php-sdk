@@ -359,7 +359,7 @@ class GpEcomAuthorizationRequestBuilder extends GpEcomRequestBuilder implements 
             }
             $request->appendChild($xml->createElement("sha1hash", $hash));
         } else {
-            // Token processing is not supported, so no sha1hash is added
+            // Other payment methods add their sha1hash in their own branches of this method
             //$request->appendChild($xml->createElement("sha1hash", GenerateHash(order, token));
         }
 
