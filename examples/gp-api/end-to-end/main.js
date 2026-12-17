@@ -195,7 +195,7 @@ async function start3DS(token){
                 paymentToken.setAttribute("type", "hidden");
                 paymentToken.setAttribute("name", "tokenResponse");
                 paymentToken.setAttribute("value", token);
-                console.log('PMT:', token);
+                console.log('PMT:', '****' + String(token).slice(-4));
                 form.appendChild(formServerTransId);
                 form.appendChild(paymentToken);
                 form.submit();
@@ -246,7 +246,7 @@ async function start3DS(token){
                 paymentToken.setAttribute("type", "hidden");
                 paymentToken.setAttribute("name", "tokenResponse");
                 paymentToken.setAttribute("value", token);
-                console.log('PMT:', token);
+                console.log('PMT:', '****' + String(token).slice(-4));
                 form.appendChild(formServerTransId);
                 form.appendChild(paymentToken);
                 form.submit();
