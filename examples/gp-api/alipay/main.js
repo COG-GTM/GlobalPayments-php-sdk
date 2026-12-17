@@ -25,8 +25,8 @@ const cardForm = GlobalPayments.creditCard.form(
         ],
     });
 
-cardForm.on("token-success", function (resp) { console.log(resp); });
-cardForm.on("token-error", function (resp) { console.log(resp); });
+cardForm.on("token-success", function (resp) { console.log("Payment reference:", "****" + String(resp.paymentReference).slice(-4)); });
+cardForm.on("token-error", function (resp) { console.log("Token error:", resp.reasons); });
 
 cardForm.on(GlobalPayments.enums.QRCodePaymentsMerchantInteractionEvents.PaymentMethodSelection, function (qrCodePaymentProviderData) {
     const { provider } = qrCodePaymentProviderData;
