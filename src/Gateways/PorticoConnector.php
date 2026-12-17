@@ -1394,7 +1394,7 @@ class PorticoConnector extends XmlGateway implements IPaymentGateway
     {
         $result = new Transaction();
 
-        // Non-200 responses are not handled separately
+        // Non-200 HTTP responses are rejected by XmlGateway::doTransaction before mapping
 
         $root = $this->xml2object($rawResponse)->{'Ver1.0'};
         $acceptedCodes = ['00', '0', '85', '10'];
